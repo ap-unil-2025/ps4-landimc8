@@ -21,7 +21,8 @@ def create_number_list(start, end):
     """
     # TODO: Implement this function
     # Hint: Use range() and convert to list
-    pass
+    # Use end + 1 to make the range inclusive of the 'end' number.
+    return list(range(start, end + 1))
 
 
 def filter_even_numbers(numbers):
@@ -40,7 +41,8 @@ def filter_even_numbers(numbers):
     """
     # TODO: Implement this function
     # You can use a loop or list comprehension
-    pass
+    # Using a list comprehension:
+    return [num for num in numbers if num % 2 == 0]
 
 
 def square_numbers(numbers):
@@ -59,7 +61,8 @@ def square_numbers(numbers):
     """
     # TODO: Implement this function
     # Hint: Try a list comprehension!
-    pass
+    # Using a list comprehension for transformation:
+    return [num ** 2 for num in numbers]
 
 
 def find_max_min(numbers):
@@ -78,7 +81,7 @@ def find_max_min(numbers):
     """
     # TODO: Implement this function
     # You can use max() and min() built-in functions
-    pass
+    return (max(numbers), min(numbers))
 
 
 def remove_duplicates(items):
@@ -96,9 +99,14 @@ def remove_duplicates(items):
         [1, 2, 3, 4, 5]
     """
     # TODO: Implement this function
-    # Hint: You can use a loop and check if item is already in result list
-    # Or convert to set and back to list (but this doesn't preserve order)
-    pass
+    # Use a set to track seen items, a simple loop is best for preserving order
+    seen = set()
+    result = []
+    for item in items:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result
 
 
 def merge_lists(list1, list2):
@@ -121,7 +129,17 @@ def merge_lists(list1, list2):
     """
     # TODO: Implement this function
     # Hint: Use a loop with index, handle different lengths
-    pass
+    result = []
+    len1 = len(list1)
+    len2 = len(list2)
+    max_len = max(len1, len2)
+
+    for i in range(max_len):
+        if i < len1:
+            result.append(list1[i])
+        if i < len2:
+            result.append(list2[i])
+    return result
 
 
 def list_statistics(numbers):
@@ -143,7 +161,16 @@ def list_statistics(numbers):
 
     # TODO: Implement this function
     # Calculate and return a dictionary with the statistics
-    pass
+    total_sum = sum(numbers)
+    count = len(numbers)
+    
+    return {
+        'sum': total_sum,
+        'average': total_sum / count,
+        'count': count,
+        'max': max(numbers),
+        'min': min(numbers)
+    }
 
 
 def chunk_list(items, chunk_size):
@@ -163,7 +190,12 @@ def chunk_list(items, chunk_size):
     """
     # TODO: Implement this function
     # Hint: Use list slicing in a loop
-    pass
+    result = []
+    # Loop from index 0 up to the length of the list, stepping by chunk_size
+    for i in range(0, len(items), chunk_size):
+        # Use slicing to grab the chunk: items[i:i + chunk_size]
+        result.append(items[i:i + chunk_size])
+    return result
 
 
 # Test cases
@@ -230,3 +262,4 @@ if __name__ == "__main__":
 
     print("=" * 50)
     print("All tests passed! Great work!")
+    
