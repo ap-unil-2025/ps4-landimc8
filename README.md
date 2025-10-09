@@ -1,8 +1,8 @@
 # Problem Set 4: Lists, Dictionaries, Functions & Imports
 
 ## Student Information
-Name: YOUR_NAME_HERE
-Date: DATE_HERE
+Name: Zildete Landim Crausaz
+Date: 9 October 2025
 
 ## Assignment Overview
 This assignment focuses on working with Python data structures (lists and dictionaries), writing functions, using imports, and exploring basic recursion.
@@ -57,9 +57,9 @@ This assignment focuses on working with Python data structures (lists and dictio
    ```
 
 ## Submission Checklist
-- [ ] Problem 1: All list functions work correctly
-- [ ] Problem 2: Dictionary operations handle edge cases
-- [ ] Problem 3: Contact manager has all features
+- [x] Problem 1: All list functions work correctly
+- [x] Problem 2: Dictionary operations handle edge cases
+- [x] Problem 3: Contact manager has all features
 - [ ] Problem 4: JSON saving/loading works
 - [ ] (Optional) Bonus recursion problems completed
 - [ ] All code is tested and working
