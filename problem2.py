@@ -2,6 +2,7 @@
 Problem 2: Dictionary Operations and Nested Structures
 Practice working with Python dictionaries - creating, accessing, modifying, and nesting them.
 """
+import string # Needed for removing punctuation
 
 
 def create_student_record(name, age, major, gpa):
@@ -23,7 +24,12 @@ def create_student_record(name, age, major, gpa):
     """
     # TODO: Implement this function
     # Return a dictionary with the provided information
-    pass
+    return {
+        'name': name,
+        'age': age,
+        'major': major,
+        'gpa': gpa
+    }
 
 
 def get_value_safely(dictionary, key, default=None):
@@ -47,7 +53,7 @@ def get_value_safely(dictionary, key, default=None):
     """
     # TODO: Implement this function
     # Hint: Use the .get() method or check if key in dictionary
-    pass
+    return dictionary.get(key, default)
 
 
 def merge_dictionaries(dict1, dict2):
@@ -67,7 +73,8 @@ def merge_dictionaries(dict1, dict2):
     """
     # TODO: Implement this function
     # Create a new dictionary with items from both
-    pass
+    # Use the dictionary unpacking operator {**d1, **d2} (Python 3.5+).
+    return {**dict1, **dict2}
 
 
 def count_word_frequency(text):
@@ -86,12 +93,23 @@ def count_word_frequency(text):
         {'hello': 2, 'world': 1}
     """
     # TODO: Implement this function
-    # Steps:
     # 1. Convert text to lowercase
-    # 2. Remove punctuation (you can use .replace() or import string)
+    text = text.lower()
+    
+    # 2. Remove punctuation
+    # Create a translation table to remove all punctuation characters
+    translator = str.maketrans('', '', string.punctuation)
+    text_no_punct = text.translate(translator)
+    
     # 3. Split into words
-    # 4. Count each word's frequency
-    pass
+    words = text_no_punct.split()
+    
+    # 4. Count each word's frequency (using a dictionary comprehension for conciseness)
+    frequency = {}
+    for word in words:
+        frequency[word] = frequency.get(word, 0) + 1
+        
+    return frequency
 
 
 def invert_dictionary(dictionary):
@@ -111,7 +129,8 @@ def invert_dictionary(dictionary):
     """
     # TODO: Implement this function
     # Create a new dictionary with values as keys and keys as values
-    pass
+    # Use a dictionary comprehension:
+    return {v: k for k, v in dictionary.items()}
 
 
 def filter_dictionary(dictionary, keys_to_keep):
@@ -131,7 +150,12 @@ def filter_dictionary(dictionary, keys_to_keep):
     """
     # TODO: Implement this function
     # Loop through keys_to_keep and add them to result if they exist
-    pass
+    # Use a dictionary comprehension for filtering:
+    return {
+        key: dictionary[key] 
+        for key in keys_to_keep 
+        if key in dictionary
+    }
 
 
 def group_by_first_letter(words):
@@ -153,7 +177,13 @@ def group_by_first_letter(words):
     #   - Get first letter
     #   - Add word to the list for that letter
     # Hint: Use .setdefault() or check if key exists
-    pass
+    grouped = {}
+    for word in words:
+        if word: # Ensure the word is not empty
+            first_letter = word[0].lower()
+            # setdefault checks if the key exists; if not, it creates it with the default value (an empty list [])
+            grouped.setdefault(first_letter, []).append(word)
+    return grouped
 
 
 def calculate_grades_average(students):
@@ -178,7 +208,13 @@ def calculate_grades_average(students):
     # TODO: Implement this function
     # For each student, calculate average of their grades
     # Hint: sum(grades) / len(grades)
-    pass
+    averages = {}
+    for name, grades in students.items():
+        if grades: # Avoid division by zero if list is empty
+            average = sum(grades) / len(grades)
+            # Round to 2 decimal places as per the example
+            averages[name] = round(average, 2)
+    return averages
 
 
 def nested_dict_access(data, keys):
@@ -203,7 +239,13 @@ def nested_dict_access(data, keys):
     # TODO: Implement this function
     # Start with data, then traverse using each key
     # Return None if any key is missing
-    pass
+    current = data
+    for key in keys:
+        if isinstance(current, dict) and key in current:
+            current = current[key]
+        else:
+            return None # Key not found or current item is not a dictionary
+    return current
 
 
 # Test cases
@@ -234,7 +276,7 @@ if __name__ == "__main__":
 
     # Test count_word_frequency
     print("Test 4: count_word_frequency")
-    result = count_word_frequency("hello world hello")
+    result = count_word_frequency("Hello, world! hello.")
     print(f"Result: {result}")
     assert result == {'hello': 2, 'world': 1}
     print("✓ Passed\n")
@@ -267,7 +309,9 @@ if __name__ == "__main__":
         'Bob': [75, 80, 78]
     })
     print(f"Result: {result}")
-    assert result == {'Alice': 87.67, 'Bob': 77.67}
+    # The expected results are floats, so check them directly
+    assert result['Alice'] == 87.67
+    assert result['Bob'] == 77.67
     print("✓ Passed\n")
 
     # Test nested_dict_access
@@ -279,3 +323,4 @@ if __name__ == "__main__":
 
     print("=" * 50)
     print("All tests passed! Excellent work!")
+    
